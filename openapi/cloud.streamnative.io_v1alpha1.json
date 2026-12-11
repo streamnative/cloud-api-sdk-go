@@ -1,0 +1,4237 @@
+{
+  "definitions": {
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.APIKey": {
+      "description": "APIKey",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.APIKeySpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.APIKeyStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "APIKey",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.APIKeyList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.APIKey",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "APIKeyList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.APIKeySpec": {
+      "description": "APIKeySpec defines the desired state of APIKey",
+      "properties": {
+        "customizedMetadata": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "CustomizedMetadata is a collection of custom key-value pairs. This data is injected into the token's sn_cmeta field, allowing you to add bespoke information to your tokens.",
+          "type": "object"
+        },
+        "description": {
+          "description": "Description is a user defined description of the key",
+          "type": "string"
+        },
+        "encryptionKey": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.EncryptionKey",
+          "description": "EncryptionKey is a public key to encrypt the API Key token. Please provide an RSA key with modulus length of at least 2048 bits. See: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey#rsa_key_pair_generation See: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/exportKey#subjectpublickeyinfo_export"
+        },
+        "expirationTime": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "Expiration is a duration (as a golang duration string) that defines how long this API key is valid for. This can only be set on initial creation and not updated later"
+        },
+        "instanceName": {
+          "description": "InstanceName is the name of the instance this API key is for",
+          "type": "string"
+        },
+        "revoke": {
+          "description": "Revoke is a boolean that defines if the token of this API key should be revoked.",
+          "type": "boolean"
+        },
+        "serviceAccountName": {
+          "description": "ServiceAccountName is the name of the service account this API key is for",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.APIKeyStatus": {
+      "description": "APIKeyStatus defines the observed state of ServiceAccount",
+      "properties": {
+        "conditions": {
+          "description": "Conditions is an array of current observed service account conditions.",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "encryptedToken": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.EncryptedToken",
+          "description": "Token is the encrypted security token issued for the key."
+        },
+        "expiresAt": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "ExpiresAt is a timestamp of when the key expires"
+        },
+        "issuedAt": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "IssuedAt is a timestamp of when the key was issued, stored as an epoch in seconds"
+        },
+        "keyId": {
+          "description": "KeyId is a generated field that is a uid for the token",
+          "type": "string"
+        },
+        "revokedAt": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "ExpiresAt is a timestamp of when the key was revoked, it triggers revocation action"
+        },
+        "token": {
+          "description": "Token is the plaintext security token issued for the key.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AWSCloudConnection": {
+      "properties": {
+        "accountId": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "accountId"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AWSCloudIdentity": {
+      "properties": {
+        "roleArn": {
+          "default": "",
+          "description": "RoleArn is the ARN of the IAM role created for the binding.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "roleArn"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AWSSpec": {
+      "properties": {
+        "externalID": {
+          "default": "",
+          "description": "ExternalID is the AWS external ID",
+          "type": "string"
+        },
+        "region": {
+          "default": "",
+          "description": "deprecated, please use volumeSpec.Region Region is the AWS region",
+          "type": "string"
+        },
+        "roleArn": {
+          "default": "",
+          "description": "RoleArn is the AWS role ARN",
+          "type": "string"
+        }
+      },
+      "required": [
+        "roleArn"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AliCloudConnection": {
+      "properties": {
+        "accountId": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "accountId"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AmqpConfig": {
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ApiKeyConfig": {
+      "description": "ApiKeyConfig defines apikey config of PulsarInstance",
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AuditLog": {
+      "properties": {
+        "categories": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        }
+      },
+      "required": [
+        "categories"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AutoScalingPolicy": {
+      "description": "AutoScalingPolicy defines the min/max replicas for component is autoscaling enabled.",
+      "properties": {
+        "maxReplicas": {
+          "default": 0,
+          "format": "int32",
+          "type": "integer"
+        },
+        "minReplicas": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "maxReplicas"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AwsPoolMemberSpec": {
+      "properties": {
+        "region": {
+          "default": "",
+          "description": "Region is the AWS region of the cluster.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AzureCloudIdentity": {
+      "properties": {
+        "principalId": {
+          "default": "",
+          "description": "PrincipalId is the service principal object ID of the Azure managed identity.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "principalId"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AzureConnection": {
+      "properties": {
+        "clientId": {
+          "default": "",
+          "type": "string"
+        },
+        "subscriptionId": {
+          "default": "",
+          "type": "string"
+        },
+        "supportClientId": {
+          "default": "",
+          "type": "string"
+        },
+        "tenantId": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscriptionId",
+        "tenantId",
+        "clientId",
+        "supportClientId"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AzurePoolMemberSpec": {
+      "properties": {
+        "location": {
+          "default": "",
+          "description": "Location is the Azure location of the cluster.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BigLake": {
+      "properties": {
+        "project": {
+          "default": "",
+          "description": "Project is the GCP project used by the BigLake REST catalog.",
+          "type": "string"
+        },
+        "uri": {
+          "default": "",
+          "description": "URI is the catalog's URI.",
+          "type": "string"
+        },
+        "warehouse": {
+          "default": "",
+          "description": "Warehouse is the catalog config's warehouse.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "warehouse",
+        "uri",
+        "project"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BookKeeper": {
+      "properties": {
+        "autoScalingPolicy": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AutoScalingPolicy",
+          "description": "AutoScalingPolicy configure autoscaling for bookkeeper"
+        },
+        "image": {
+          "description": "Image name is the name of the image to deploy.",
+          "type": "string"
+        },
+        "replicas": {
+          "description": "Replicas is the expected size of the bookkeeper cluster. It is omitted for TU-mode clusters, where Cloud API resolves replicas.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "resourceSpec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BookKeeperNodeResourceSpec",
+          "description": "ResourceSpec defines the requested resource of each node in the cluster"
+        },
+        "resources": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BookkeeperNodeResource",
+          "description": "CPU and memory resources"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BookKeeperNodeResourceSpec": {
+      "properties": {
+        "nodeType": {
+          "description": "NodeType defines the request node specification type, take lower precedence over Resources",
+          "type": "string"
+        },
+        "storageSize": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity",
+          "description": "StorageSize defines the size of the storage"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BookKeeperSetReference": {
+      "description": "BookKeeperSetReference is a fully-qualified reference to a BookKeeperSet with a given name.",
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BookkeeperNodeResource": {
+      "description": "Represents resource spec for bookie nodes",
+      "properties": {
+        "cpu": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+        },
+        "directPercentage": {
+          "default": 0,
+          "description": "Percentage of direct memory from overall memory. Set to 0 to use default value.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "heapPercentage": {
+          "default": 0,
+          "description": "Percentage of heap memory from overall memory. Set to 0 to use default value.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "journalDisk": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity",
+          "description": "JournalDisk size. Set to zero equivalent to use default value"
+        },
+        "ledgerDisk": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity",
+          "description": "LedgerDisk size. Set to zero equivalent to use default value"
+        },
+        "memory": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Broker": {
+      "properties": {
+        "autoScalingPolicy": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AutoScalingPolicy",
+          "description": "AutoScalingPolicy configure autoscaling for broker"
+        },
+        "image": {
+          "description": "Image name is the name of the image to deploy.",
+          "type": "string"
+        },
+        "replicas": {
+          "description": "Replicas is the expected size of the broker cluster. It is omitted for TU-mode clusters, where Cloud API resolves replicas.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "resourceSpec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BrokerNodeResourceSpec",
+          "description": "ResourceSpec defines the requested resource of each node in the cluster Deprecated: use `Resources` instead"
+        },
+        "resources": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.DefaultNodeResource",
+          "description": "Represents broker resource spec."
+        },
+        "scheduledScaling": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ScheduledScalingPolicy",
+          "description": "ScheduledScaling configures time-based broker scaling targets."
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BrokerNodeResourceSpec": {
+      "properties": {
+        "nodeType": {
+          "description": "NodeType defines the request node specification type, take lower precedence over Resources",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Catalog": {
+      "description": "Catalog",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CatalogSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CatalogStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "Catalog",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CatalogList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Catalog",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "CatalogList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CatalogSpec": {
+      "description": "CatalogSpec defines the desired state of Catalog",
+      "properties": {
+        "bigLake": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BigLake",
+          "description": "BigLake is the catalog config for Google BigLake Iceberg REST catalog"
+        },
+        "horizon": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Iceberg",
+          "description": "Horizon is the catalog config for Snowflake Horizon catalog"
+        },
+        "mode": {
+          "description": "Mode is the catalog config's table mode",
+          "type": "string"
+        },
+        "openCatalog": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Iceberg",
+          "description": "OpenCatalog is the catalog config for snowflake open catalog"
+        },
+        "polaris": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Iceberg",
+          "description": "Polaris is the catalog config for polaris catalog"
+        },
+        "s3Table": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Iceberg",
+          "description": "S3Table is the catalog config for s3Table catalog"
+        },
+        "tabular": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Iceberg",
+          "description": "Tabular is the catalog config for tabular catalog"
+        },
+        "unity": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Unity",
+          "description": "Unity is the catalog config for unity catalog"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CatalogStatus": {
+      "properties": {
+        "conditions": {
+          "description": "Conditions is an array of current observed pool conditions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudApiKeyAttributes": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudAttributes": {
+      "properties": {
+        "apikey": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudApiKeyAttributes"
+        },
+        "catalog": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudCatalogAttributes"
+        },
+        "connection": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudConnectionAttributes"
+        },
+        "environment": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudEnvironmentAttributes"
+        },
+        "secret": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudSecretAttributes"
+        },
+        "serviceAccount": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudServiceAccountAttributes"
+        },
+        "sqlWorkspace": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudSQLWorkspaceAttributes"
+        },
+        "user": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudUserAttributes"
+        },
+        "workloadServiceAccount": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudWorkloadServiceAccountAttributes"
+        },
+        "workspace": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudWorkspaceAttributes"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudCatalogAttributes": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudConnection": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudConnectionSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudConnectionStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "CloudConnection",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudConnectionAttributes": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudConnectionList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudConnection",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "CloudConnectionList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudConnectionSpec": {
+      "description": "CloudConnectionSpec defines the desired state of CloudConnection",
+      "properties": {
+        "alicloud": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AliCloudConnection"
+        },
+        "aws": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AWSCloudConnection"
+        },
+        "azure": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AzureConnection"
+        },
+        "gcp": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.GCPCloudConnection"
+        },
+        "type": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudConnectionStatus": {
+      "description": "CloudConnectionStatus defines the observed state of CloudConnection",
+      "properties": {
+        "availableLocations": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RegionInfo",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "region"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "region",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "awsPolicyVersion": {
+          "type": "string"
+        },
+        "conditions": {
+          "description": "Conditions is an array of current observed conditions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudEnvironment": {
+      "description": "CloudEnvironment represents the infrastructure environment for running pulsar clusters, consisting of Kubernetes cluster and set of applications",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudEnvironmentSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudEnvironmentStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "CloudEnvironment",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudEnvironmentAttributes": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudEnvironmentList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudEnvironment",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "CloudEnvironmentList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudEnvironmentSpec": {
+      "description": "CloudEnvironmentSpec defines the desired state of CloudEnvironment",
+      "properties": {
+        "cloudConnectionName": {
+          "description": "CloudConnectionName references to the CloudConnection object",
+          "type": "string"
+        },
+        "defaultGateway": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Gateway",
+          "description": "DefaultGateway is the default endpoint type to access pulsar clusters on this CloudEnvironment Users can declare new PulsarGateway for different endpoint type If not specified, public pulsar cluster endpoint will be used"
+        },
+        "dns": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.DNS",
+          "description": "DNS defines the DNS domain and how should the DNS zone be managed. The DNS zone will be managed by SN by default",
+          "x-kubernetes-map-type": "atomic"
+        },
+        "network": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Network",
+          "description": "Network defines how to provision the network infrastructure A dedicated VPC with predefined CIDRs will be provisioned by default."
+        },
+        "region": {
+          "description": "Region defines in which region will resources be deployed",
+          "type": "string"
+        },
+        "remoteWrites": {
+          "description": "RemoteWrites defines the remote write configs",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RemoteWrite",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "url"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "url",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "zone": {
+          "description": "Zone defines in which availability zone will resources be deployed If specified, the cloud environment will be zonal. Default to unspecified and regional cloud environment",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudEnvironmentStatus": {
+      "description": "CloudEnvironmentStatus defines the observed state of CloudEnvironment",
+      "properties": {
+        "conditions": {
+          "description": "Conditions contains details for the current state of underlying resource",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "defaultGateway": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.GatewayStatus",
+          "description": "DefaultGateway tell the status of the default pulsar gateway"
+        },
+        "selfHosted": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.SelfHostedEnvironmentStatus"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudIdentity": {
+      "description": "CloudIdentity contains the principal for the binding's cloud provider.",
+      "properties": {
+        "aws": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AWSCloudIdentity"
+        },
+        "azure": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AzureCloudIdentity"
+        },
+        "gcp": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.GCPCloudIdentity"
+        },
+        "provider": {
+          "default": "",
+          "description": "Provider is the cloud provider that owns the identity.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudSQLWorkspaceAttributes": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudSecretAttributes": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudServiceAccountAttributes": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudUserAttributes": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudWorkloadServiceAccountAttributes": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudWorkspaceAttributes": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CommonAttributes": {
+      "properties": {
+        "cluster": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        },
+        "topic": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition": {
+      "description": "Condition represents an observation of an object's state. Conditions are an extension mechanism intended to be used when the details of an observation are not a priori known or would not apply to all instances of a given Kind.\n\nConditions should be added to explicitly convey properties that users and components care about rather than requiring those properties to be inferred from other observations. Once defined, the meaning of a Condition can not be changed arbitrarily - it becomes part of the API, and has the same backwards- and forwards-compatibility concerns of any other part of the API.",
+      "properties": {
+        "lastTransitionTime": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "message": {
+          "type": "string"
+        },
+        "observedGeneration": {
+          "description": "observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "status": {
+          "default": "",
+          "type": "string"
+        },
+        "type": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "status"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ConditionGroup": {
+      "description": "ConditionGroup Deprecated",
+      "properties": {
+        "conditionGroups": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ConditionGroup",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RoleBindingCondition",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "relation": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "conditions"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Config": {
+      "properties": {
+        "auditLog": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AuditLog",
+          "description": "AuditLog controls the custom config of audit log."
+        },
+        "custom": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "Custom accepts custom configurations.",
+          "type": "object"
+        },
+        "functionEnabled": {
+          "description": "FunctionEnabled controls whether function is enabled.",
+          "type": "boolean"
+        },
+        "lakehouseStorage": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.LakehouseStorageConfig",
+          "description": "LakehouseStorage controls the lakehouse storage config."
+        },
+        "protocols": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ProtocolsConfig",
+          "description": "Protocols controls the protocols enabled in brokers."
+        },
+        "transactionEnabled": {
+          "description": "TransactionEnabled controls whether transaction is enabled.",
+          "type": "boolean"
+        },
+        "websocketEnabled": {
+          "description": "WebsocketEnabled controls whether websocket is enabled.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.DNS": {
+      "description": "DNS defines the DNS domain and how should the DNS zone be managed. ID and Name must be specified at the same time",
+      "properties": {
+        "id": {
+          "description": "ID is the identifier of a DNS Zone. It can be AWS zone id, GCP zone name, and Azure zone id If ID is specified, an existing zone will be used. Otherwise, a new DNS zone will be created and managed by SN.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is the dns domain name. It can be AWS zone name, GCP dns name and Azure zone name.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.DefaultNodeResource": {
+      "description": "Represents resource spec for nodes",
+      "properties": {
+        "cpu": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+        },
+        "directPercentage": {
+          "default": 0,
+          "description": "Percentage of direct memory from overall memory. Set to 0 to use default value.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "heapPercentage": {
+          "default": 0,
+          "description": "Percentage of heap memory from overall memory. Set to 0 to use default value.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "memory": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Domain": {
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "tls": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.DomainTLS"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.DomainTLS": {
+      "properties": {
+        "certificateName": {
+          "description": "CertificateName specifies the certificate object name to use.",
+          "type": "string"
+        },
+        "skipVerifyTls": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.EncryptedToken": {
+      "description": "EncryptedToken is token that is encrypted using an encryption key.",
+      "properties": {
+        "jwe": {
+          "description": "JWE is the token as a JSON Web Encryption (JWE) message. For RSA public keys, the key encryption algorithm is RSA-OAEP, and the content encryption algorithm is AES GCM.",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-map-type": "atomic"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.EncryptionKey": {
+      "description": "EncryptionKey specifies a public key for encryption purposes. Either a PEM or JWK must be specified.",
+      "properties": {
+        "jwk": {
+          "description": "JWK is a JWK-encoded public key.",
+          "type": "string"
+        },
+        "pem": {
+          "description": "PEM is a PEM-encoded public key in PKIX, ASN.1 DER form (\"spki\" format).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.EndpointAccess": {
+      "properties": {
+        "gateway": {
+          "default": "",
+          "description": "Gateway is the name of the PulsarGateway to use for the endpoint. The default gateway of the pool member will be used if not specified.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.FailedCluster": {
+      "properties": {
+        "name": {
+          "default": "",
+          "description": "Name is the Cluster's name",
+          "type": "string"
+        },
+        "namespace": {
+          "default": "",
+          "description": "Namespace is the Cluster's namespace",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Reason is the failed reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "namespace",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.FailedClusterRole": {
+      "properties": {
+        "name": {
+          "default": "",
+          "description": "Name is the ClusterRole's name",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Reason is the failed reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.FailedRole": {
+      "properties": {
+        "name": {
+          "default": "",
+          "description": "Name is the Role's name",
+          "type": "string"
+        },
+        "namespace": {
+          "default": "",
+          "description": "Namespace is the Role's namespace",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Reason is the failed reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "namespace",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.FailedRoleBinding": {
+      "properties": {
+        "name": {
+          "default": "",
+          "description": "Name is the RoleBinding's name",
+          "type": "string"
+        },
+        "namespace": {
+          "default": "",
+          "description": "Namespace is the RoleBinding's namespace",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Reason is the failed reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "namespace",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.GCPCloudConnection": {
+      "properties": {
+        "projectId": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "projectId"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.GCPCloudIdentity": {
+      "properties": {
+        "serviceAccountEmail": {
+          "default": "",
+          "description": "ServiceAccountEmail is the email of the Google Cloud service account.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "serviceAccountEmail"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.GCPSpec": {
+      "properties": {
+        "serviceAccount": {
+          "default": "",
+          "description": "ServiceAccount is the GCP service account",
+          "type": "string"
+        }
+      },
+      "required": [
+        "serviceAccount"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.GCloudPoolMemberSpec": {
+      "properties": {
+        "location": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Gateway": {
+      "description": "Gateway defines the access of pulsar cluster endpoint",
+      "properties": {
+        "access": {
+          "description": "Access is the access type of the pulsar gateway, available values are public or private. It is immutable, with the default value public.",
+          "type": "string"
+        },
+        "privateService": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PrivateService",
+          "description": "PrivateService is the configuration of the private endpoint service, only can be configured when the access type is private."
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.GatewayStatus": {
+      "properties": {
+        "privateServiceIds": {
+          "description": "PrivateServiceIds are the id of the private endpoint services, only exposed when the access type is private.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PrivateServiceId",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Iceberg": {
+      "properties": {
+        "custom": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "Custom accepts custom configurations.",
+          "type": "object"
+        },
+        "scope": {
+          "description": "Scope is the OAuth scope used for token acquisition.",
+          "type": "string"
+        },
+        "secret": {
+          "description": "Secret is the catalog's secret name",
+          "type": "string"
+        },
+        "uri": {
+          "default": "",
+          "description": "URI is the catalog's URI",
+          "type": "string"
+        },
+        "warehouse": {
+          "default": "",
+          "description": "Warehouse is the catalog config's warehouse",
+          "type": "string"
+        }
+      },
+      "required": [
+        "warehouse",
+        "uri"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.KafkaAttributes": {
+      "properties": {
+        "consumerGroup": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.KafkaConsumerGroup"
+        },
+        "transaction": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.KafkaTransaction"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.KafkaConfig": {
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.KafkaConsumerGroup": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.KafkaTransaction": {
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.LakehouseStorageConfig": {
+      "properties": {
+        "enabled": {
+          "description": "Enabled indicates whether lakehouse storage is enabled.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.MaintenanceWindow": {
+      "properties": {
+        "recurrence": {
+          "default": "",
+          "description": "Recurrence define the maintenance execution cycle, 0~6, to express Monday to Sunday",
+          "type": "string"
+        },
+        "window": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Window",
+          "description": "Window define the maintenance execution window"
+        }
+      },
+      "required": [
+        "window",
+        "recurrence"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.MqttConfig": {
+      "description": "MqttConfig defines the mqtt protocol config",
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Network": {
+      "description": "Network defines how to provision the network infrastructure CIDR and ID cannot be specified at the same time. When ID is specified, the existing VPC will be used. Otherwise, a new VPC with the specified or default CIDR will be created",
+      "properties": {
+        "cidr": {
+          "description": "CIDR determines the CIDR of the VPC to create if specified",
+          "type": "string"
+        },
+        "id": {
+          "description": "ID is the id or the name of an existing VPC when specified. It's vpc id in AWS, vpc network name in GCP and vnet name in Azure",
+          "type": "string"
+        },
+        "subnetCIDR": {
+          "description": "SubnetCIDR determines the CIDR of the subnet to create if specified required for Azure",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OAuth2Config": {
+      "description": "OAuth2Config define oauth2 config of PulsarInstance",
+      "properties": {
+        "tokenLifetimeSeconds": {
+          "description": "TokenLifetimeSeconds access token lifetime (in seconds) for the API. Default value is 86,400 seconds (24 hours). Maximum value is 2,592,000 seconds (30 days) Document link: https://auth0.com/docs/secure/tokens/access-tokens/update-access-token-lifetime",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Organization": {
+      "description": "Organization",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OrganizationSpec",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "Organization",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OrganizationList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Organization",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "OrganizationList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OrganizationSpec": {
+      "description": "OrganizationSpec defines the desired state of Organization",
+      "properties": {
+        "cloudFeature": {
+          "additionalProperties": {
+            "default": false,
+            "type": "boolean"
+          },
+          "description": "CloudFeature indicates features this org wants to enable/disable",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Pool": {
+      "description": "Pool",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolSpec",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "Pool",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Pool",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "PoolList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMember": {
+      "description": "PoolMember",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMemberSpec",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "PoolMember",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMemberEnvironment": {
+      "properties": {
+        "awsAccountId": {
+          "description": "AwsAccountId is the AWS account ID of the poolmember",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "description": "Name is the name of the poolmember",
+          "type": "string"
+        },
+        "region": {
+          "description": "Region is the region of the poolmember",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMemberList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMember",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "PoolMemberList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMemberReference": {
+      "description": "PoolMemberReference is a reference to a pool member with a given name.",
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "namespace": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "namespace",
+        "name"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMemberSpec": {
+      "description": "PoolMemberSpec defines the desired state of PoolMember",
+      "properties": {
+        "aws": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AwsPoolMemberSpec"
+        },
+        "azure": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AzurePoolMemberSpec"
+        },
+        "gcloud": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.GCloudPoolMemberSpec"
+        },
+        "poolName": {
+          "default": "",
+          "type": "string"
+        },
+        "type": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "poolName"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolOption": {
+      "description": "PoolOption",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolOptionSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolOptionStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "PoolOption",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolOptionList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolOption",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "PoolOptionList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolOptionSpec": {
+      "description": "PoolOptionSpec defines a reference to a Pool",
+      "properties": {
+        "deploymentType": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "deploymentType"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolOptionStatus": {
+      "properties": {
+        "environments": {
+          "description": "Environments is a list of environment or poolmember",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMemberEnvironment",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "name",
+          "x-kubernetes-patch-strategy": "merge"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolRef": {
+      "description": "PoolRef is a reference to a pool with a given name.",
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "namespace": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "namespace",
+        "name"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolSpec": {
+      "description": "PoolSpec defines the desired state of Pool",
+      "properties": {
+        "type": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PrivateService": {
+      "properties": {
+        "allowedIds": {
+          "description": "AllowedIds is the list of Ids that are allowed to connect to the private endpoint service, only can be configured when the access type is private, private endpoint service will be disabled if the whitelist is empty.",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PrivateServiceId": {
+      "properties": {
+        "id": {
+          "description": "Id is the identifier of private service It is endpoint service name in AWS, psc attachment id in GCP, private service alias in Azure",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ProtocolsConfig": {
+      "properties": {
+        "amqp": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AmqpConfig",
+          "description": "Amqp controls whether to enable Amqp protocol in brokers"
+        },
+        "kafka": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.KafkaConfig",
+          "description": "Kafka controls whether to enable Kafka protocol in brokers"
+        },
+        "mqtt": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.MqttConfig",
+          "description": "Mqtt controls whether to enable mqtt protocol in brokers"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarAttributes": {
+      "properties": {
+        "subscription": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarSubscriptionAttributes"
+        },
+        "topic": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarTopicAttributes"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarCapacitySpec": {
+      "properties": {
+        "maxTU": {
+          "default": 0,
+          "description": "MaxTU is the entitlement ceiling used to derive cluster resource limits.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "minTU": {
+          "default": 0,
+          "description": "MinTU is the capacity kept ready when no schedule raises the minimum.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "",
+          "description": "Mode selects the capacity model.",
+          "type": "string"
+        },
+        "schedules": {
+          "description": "Schedules raise the minimum ready capacity during predictable weekly peaks. New clusters start at MinTU. The control-plane TU autoscaler evaluates these schedules after it adopts runtime replica ownership.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.TUWeeklySchedule",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "timeZone": {
+          "default": "",
+          "description": "TimeZone is the IANA time zone used to interpret weekly schedules.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "minTU",
+        "maxTU",
+        "timeZone"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarCapacityStatus": {
+      "description": "PulsarCapacityStatus is the customer-facing view of the TU runtime decision.",
+      "properties": {
+        "activeSchedules": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
+        "allocatedTU": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "atMaxTU": {
+          "type": "boolean"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "desiredTU": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "dominantDimension": {
+          "type": "string"
+        },
+        "effectiveMinTU": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "lastDecisionTime": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "profileRef": {
+          "type": "string"
+        },
+        "signals": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.TUCapacitySignalStatus",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "dimension"
+          ],
+          "x-kubernetes-list-type": "map"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarCluster": {
+      "description": "PulsarCluster",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "PulsarCluster",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterComponentStatus": {
+      "properties": {
+        "cpu": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity",
+          "description": "Represents CPU for each pods."
+        },
+        "desiredReplicas": {
+          "description": "DesiredReplicas is the controller's desired broker replica count from scheduled scaling or manual input.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "memory": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity",
+          "description": "Represents memory for each pods."
+        },
+        "readyReplicas": {
+          "description": "ReadyReplicas is the number of ready servers in the cluster",
+          "format": "int32",
+          "type": "integer"
+        },
+        "replicas": {
+          "description": "Replicas is the number of servers in the cluster",
+          "format": "int32",
+          "type": "integer"
+        },
+        "updatedReplicas": {
+          "description": "UpdatedReplicas is the number of servers that has been updated to the latest configuration",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarCluster",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "PulsarClusterList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterMTLS": {
+      "description": "PulsarClusterMTLS configures mutual TLS for client-to-broker communication.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "Enabled indicates whether mTLS should be enabled for client-to-broker communication. When enabled, the certificate will be provisioned using the default issuer configured on the PoolMember.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterSpec": {
+      "description": "PulsarClusterSpec defines the desired state of PulsarCluster",
+      "properties": {
+        "availabilityMode": {
+          "description": "AvailabilityMode decides whether pods of the same type in pulsar should be in one zone or multiple zones. If not set, the value from the associated PulsarInstance will be used.",
+          "type": "string"
+        },
+        "bookKeeperSetRef": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BookKeeperSetReference"
+        },
+        "bookkeeper": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BookKeeper"
+        },
+        "broker": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Broker",
+          "default": {}
+        },
+        "capacity": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarCapacitySpec",
+          "description": "Capacity configures the customer-facing capacity boundary for TU-mode clusters."
+        },
+        "catalogs": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "clusterProfile": {
+          "description": "Generalized cluster profile that replaces deprecated engine annotation. cost-optimized is ursa and latency-optimized is classic.",
+          "type": "string"
+        },
+        "config": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Config"
+        },
+        "configOption": {
+          "description": "ConfigOption is an optional configuration option to pass to the Pulsar cluster.",
+          "type": "string"
+        },
+        "displayName": {
+          "description": "Name to display to our users",
+          "type": "string"
+        },
+        "endpointAccess": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.EndpointAccess",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "gateway"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "instanceName": {
+          "default": "",
+          "type": "string"
+        },
+        "location": {
+          "default": "",
+          "type": "string"
+        },
+        "maintenanceWindow": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.MaintenanceWindow"
+        },
+        "mtls": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterMTLS",
+          "description": "MTLS configures mutual TLS for client-to-broker communication."
+        },
+        "poolMemberRef": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMemberReference",
+          "default": {}
+        },
+        "releaseChannel": {
+          "type": "string"
+        },
+        "serviceEndpoints": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarServiceEndpoint",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "suspend": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Suspension",
+          "description": "if a cluster should be suspended or not.  Suspensions is a soft delete where it should not be operable but retains all persistent data."
+        },
+        "tableFormat": {
+          "description": "TableFormat is the default table format for the cluster, delta, iceberg, delta_and_iceberg and none are supported.",
+          "type": "string"
+        },
+        "tolerations": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Toleration",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "volume": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.VolumeReference",
+          "description": "Volume is the volume used by the cluster"
+        },
+        "zooKeeperSetRef": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ZooKeeperSetReference"
+        }
+      },
+      "required": [
+        "instanceName",
+        "location",
+        "broker"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterStatus": {
+      "description": "PulsarClusterStatus defines the observed state of PulsarCluster",
+      "properties": {
+        "bookkeeper": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterComponentStatus",
+          "description": "Bookkeeper is the status of bookkeeper component in the cluster"
+        },
+        "broker": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterComponentStatus",
+          "description": "Broker is the status of broker component in the cluster"
+        },
+        "capacity": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarCapacityStatus",
+          "description": "Capacity is the customer-facing TU allocation and recommendation status."
+        },
+        "conditions": {
+          "description": "Conditions is an array of current observed conditions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "deploymentType": {
+          "description": "Deployment type set via associated pool",
+          "type": "string"
+        },
+        "instanceType": {
+          "description": "Instance type, i.e. serverless or default",
+          "type": "string"
+        },
+        "observedGeneration": {
+          "description": "ObservedGeneration represents the .metadata.generation that the status was set based upon. For instance, if .metadata.generation is currently 12, but the .status.observedGeneration is 9, the status is out of date with respect to the current state of the instance.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "oxia": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterComponentStatus",
+          "description": "Oxia is the status of oxia component in the cluster"
+        },
+        "rbacStatus": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RBACStatus",
+          "default": {},
+          "description": "RBACStatus record ClusterRole/Role/RoleBinding which failed to apply to the Cluster Deprecated: the PulsarCluster controller won't manage the RBAC resources anymore"
+        },
+        "scheduledScaling": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ScheduledScalingStatus",
+          "description": "ScheduledScaling is the broker scheduled scaling status."
+        },
+        "zookeeper": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarClusterComponentStatus",
+          "description": "Zookeeper is the status of zookeeper component in the cluster"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarGateway": {
+      "description": "PulsarGateway comprises resources for exposing pulsar endpoint, including the Ingress Gateway in PoolMember and corresponding Private Endpoint Service in Cloud Provider.",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarGatewaySpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarGatewayStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "PulsarGateway",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarGatewayList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarGateway",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "PulsarGatewayList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarGatewaySpec": {
+      "properties": {
+        "access": {
+          "description": "Access is the access type of the pulsar gateway, available values are public or private. It is immutable, with the default value public.",
+          "type": "string"
+        },
+        "domains": {
+          "description": "Domains is the list of domain suffix that the pulsar gateway will serve. This is automatically generated based on the PulsarGateway name and PoolMember domain.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Domain",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "poolMemberRef": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMemberReference",
+          "default": {},
+          "description": "PoolMemberRef is the reference to the PoolMember that the PulsarGateway will be deployed."
+        },
+        "privateService": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PrivateService",
+          "description": "PrivateService is the configuration of the private endpoint service, only can be configured when the access type is private."
+        },
+        "topologyAware": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.TopologyAware",
+          "description": "TopologyAware is the configuration of the topology aware feature of the pulsar gateway."
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarGatewayStatus": {
+      "properties": {
+        "conditions": {
+          "description": "Conditions is an array of current observed conditions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "observedGeneration": {
+          "default": 0,
+          "description": "ObservedGeneration is the most recent generation observed by the pulsargateway controller.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "privateServiceIds": {
+          "description": "PrivateServiceIds are the id of the private endpoint services, only exposed when the access type is private.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PrivateServiceId",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "required": [
+        "observedGeneration"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstance": {
+      "description": "PulsarInstance",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstanceSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstanceStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "PulsarInstance",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstanceAuth": {
+      "description": "PulsarInstanceAuth defines auth section of PulsarInstance",
+      "properties": {
+        "apikey": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ApiKeyConfig",
+          "description": "ApiKey configuration"
+        },
+        "oauth2": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OAuth2Config",
+          "description": "OAuth2 configuration"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstanceList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstance",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "PulsarInstanceList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstanceSpec": {
+      "description": "PulsarInstanceSpec defines the desired state of PulsarInstance",
+      "properties": {
+        "auth": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstanceAuth",
+          "description": "Auth defines the auth section of the PulsarInstance"
+        },
+        "availabilityMode": {
+          "default": "",
+          "description": "AvailabilityMode decides whether pods of the same type in pulsar should be in one zone or multiple zones",
+          "type": "string"
+        },
+        "plan": {
+          "type": "string"
+        },
+        "poolRef": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolRef"
+        },
+        "type": {
+          "description": "Type defines the instance specialization type: - standard: a standard deployment of Pulsar, BookKeeper, and ZooKeeper. - dedicated: a dedicated deployment of classic engine or ursa engine. - serverless: a serverless deployment of Pulsar, shared BookKeeper, and shared oxia. - byoc: bring your own cloud.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstanceStatus": {
+      "description": "PulsarInstanceStatus defines the observed state of PulsarInstance",
+      "properties": {
+        "auth": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstanceStatusAuth"
+        },
+        "conditions": {
+          "description": "Conditions is an array of current observed conditions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        }
+      },
+      "required": [
+        "auth"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstanceStatusAuth": {
+      "properties": {
+        "oauth2": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstanceStatusAuthOAuth2"
+        },
+        "type": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "oauth2"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarInstanceStatusAuthOAuth2": {
+      "properties": {
+        "audience": {
+          "default": "",
+          "type": "string"
+        },
+        "issuerURL": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issuerURL",
+        "audience"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarServiceEndpoint": {
+      "properties": {
+        "dnsName": {
+          "default": "",
+          "type": "string"
+        },
+        "gateway": {
+          "description": "Gateway is the name of the PulsarGateway to use for the endpoint, will be empty if endpointAccess is not configured.",
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dnsName"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarSubscriptionAttributes": {
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarTopicAttributes": {
+      "properties": {
+        "domain": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RBACStatus": {
+      "properties": {
+        "failedClusterRoles": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.FailedClusterRole",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "failedRoleBindings": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.FailedRoleBinding",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "failedRoles": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.FailedRole",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RegionInfo": {
+      "properties": {
+        "region": {
+          "default": "",
+          "type": "string"
+        },
+        "zones": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "region",
+        "zones"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RemoteWrite": {
+      "properties": {
+        "auth": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RemoteWriteAuth",
+          "description": "Auth knows how to connect the remote write url"
+        },
+        "protocol": {
+          "description": "Protocol can be datadog or prometheus",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the remote write url For prometheus protocol, it's a unique url For datadog protocol, it's datadoghq.com by default",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RemoteWriteAuth": {
+      "properties": {
+        "secretRef": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.SecretRef",
+          "description": "SecretRef is the reference to a Cloud Secret which stores the username, password, token, etc"
+        },
+        "type": {
+          "description": "Type can be basic or token",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ResourceName": {
+      "properties": {
+        "apiKey": {
+          "type": "string"
+        },
+        "cluster": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "secret": {
+          "type": "string"
+        },
+        "serviceAccount": {
+          "type": "string"
+        },
+        "subscription": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        },
+        "topicDomain": {
+          "type": "string"
+        },
+        "topicName": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ResourceNameRestriction": {
+      "properties": {
+        "cloud": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudAttributes"
+        },
+        "common": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CommonAttributes"
+        },
+        "kafka": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.KafkaAttributes"
+        },
+        "pulsar": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PulsarAttributes"
+        },
+        "schema": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.SchemaAttributes"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RoleBinding": {
+      "description": "RoleBinding",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RoleBindingSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RoleBindingStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "RoleBinding",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RoleBindingCondition": {
+      "description": "RoleBindingCondition Deprecated",
+      "properties": {
+        "operator": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "srn": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Srn",
+          "default": {}
+        },
+        "type": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RoleBindingList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RoleBinding",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "RoleBindingList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RoleBindingSpec": {
+      "description": "RoleBindingSpec defines the desired state of RoleBinding",
+      "properties": {
+        "cel": {
+          "type": "string"
+        },
+        "conditionGroup": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ConditionGroup",
+          "description": "Deprecated"
+        },
+        "resourceNameRestriction": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ResourceNameRestriction"
+        },
+        "resourceNames": {
+          "description": "Deprecated ResourceNames indicate the StreamNative Resource Name",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ResourceName",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "roleRef": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RoleRef",
+          "default": {}
+        },
+        "subjects": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Subject",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "required": [
+        "subjects",
+        "roleRef"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RoleBindingStatus": {
+      "description": "RoleBindingStatus defines the observed state of RoleBinding",
+      "properties": {
+        "conditions": {
+          "description": "Conditions is an array of current observed conditions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "failedClusters": {
+          "description": "FailedClusters is an array of clusters which failed to apply the RoleBinding resources.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.FailedCluster",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "syncedClusters": {
+          "additionalProperties": {
+            "default": 0,
+            "format": "int64",
+            "type": "integer"
+          },
+          "description": "SyncedClusters is a map of clusters which applied the RoleBinding resources and the RoleBinding's generation. If the generation in this map is same with the current RoleBinding's generation, it will skip apply the RoleBinding to the cluster",
+          "type": "object",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "syncedGeneration": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "workloadPushGrants": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.WorkloadPushGrantStatus",
+          "description": "WorkloadPushGrants tracks broker grants for workload account bindings. A missing value indicates a binding that may have been delivered before tracking was enabled."
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.RoleRef": {
+      "properties": {
+        "apiGroup": {
+          "default": "",
+          "type": "string"
+        },
+        "kind": {
+          "default": "",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "apiGroup"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ScheduledScalingPolicy": {
+      "properties": {
+        "policies": {
+          "description": "Policies defines scheduled throughput targets.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ScheduledScalingRule",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "timeZone": {
+          "description": "TimeZone is the IANA time zone used to interpret policy schedules.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ScheduledScalingRule": {
+      "properties": {
+        "name": {
+          "default": "",
+          "description": "Name is the unique rule name.",
+          "type": "string"
+        },
+        "schedule": {
+          "default": "",
+          "description": "Schedule is a POSIX 5-field cron expression interpreted in TimeZone.",
+          "type": "string"
+        },
+        "targetThroughputUnit": {
+          "default": 0,
+          "description": "TargetThroughputUnit is the desired throughput target when the rule becomes effective.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "schedule",
+        "targetThroughputUnit"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ScheduledScalingStatus": {
+      "properties": {
+        "conditions": {
+          "description": "Conditions describe scheduled scaling configuration and sync state.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "currentReplicasFromSchedule": {
+          "description": "CurrentReplicasFromSchedule is the resolved broker replica count for the current target.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "currentTargetThroughputUnit": {
+          "description": "CurrentTargetThroughputUnit is the latest effective scheduled target.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "lastAppliedAt": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "LastAppliedAt is the time when the latest effective policy fired."
+        },
+        "lastAppliedPolicy": {
+          "description": "LastAppliedPolicy is the latest effective policy name.",
+          "type": "string"
+        },
+        "nextTransitions": {
+          "description": "NextTransitions previews upcoming scheduled transitions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ScheduledScalingTransition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "watermark": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "Watermark is the logical time through which schedules have been processed."
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ScheduledScalingTransition": {
+      "properties": {
+        "at": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "At is the next trigger time."
+        },
+        "policy": {
+          "default": "",
+          "description": "Policy is the scheduled policy name.",
+          "type": "string"
+        },
+        "projectedReplicas": {
+          "default": 0,
+          "description": "ProjectedReplicas is the resolved broker replica count.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "targetThroughputUnit": {
+          "default": 0,
+          "description": "TargetThroughputUnit is the transition target.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "at",
+        "policy",
+        "targetThroughputUnit",
+        "projectedReplicas"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.SchemaAttributes": {
+      "properties": {
+        "subject": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Secret": {
+      "description": "Secret",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "binaryData": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "BinaryData is a write-only field. Each value must be base64-encoded raw bytes. The decoded bytes will be encrypted during admission and restored as raw bytes when materialized into Kubernetes Secret data.",
+          "type": "object"
+        },
+        "data": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "Data  will be immutable if the Secret is encrypted, make the change in stringData instead.",
+          "type": "object"
+        },
+        "instanceName": {
+          "description": "InstanceName is the name of the instance this secret is for (e.g. pulsar-instance)",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "location": {
+          "description": "Location is the location of the secret.",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "poolMemberRef": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMemberReference",
+          "description": "PoolMemberRef is the pool member to deploy the secret. admission controller will infer this information automatically"
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.SecretSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.SecretStatus",
+          "default": {}
+        },
+        "stringData": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "StringData is a write-only field. The map data will be encypted and stored into the data field during admission.",
+          "type": "object"
+        },
+        "tolerations": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Toleration",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "type": {
+          "description": "Type Used to facilitate programmatic handling of secret data.",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "Secret",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.SecretList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Secret",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "SecretList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.SecretRef": {
+      "description": "SecretRef is a reference to a Cloud Secret with a given name",
+      "properties": {
+        "name": {
+          "description": "Name is the secret name",
+          "type": "string"
+        },
+        "namespace": {
+          "description": "Namespace is the secret namespace",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.SecretSpec": {
+      "properties": {
+        "controlPlaneOnly": {
+          "description": "ControlPlaneOnly confines encrypted credentials to management consumers. Its effective value (nil means false) is immutable after creation.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.SecretStatus": {
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.SelfHostedEnvironmentStatus": {
+      "properties": {
+        "lokiBucket": {
+          "type": "string"
+        },
+        "lokiBucketAccountID": {
+          "type": "string"
+        },
+        "lokiBucketRegion": {
+          "type": "string"
+        },
+        "vmTenantID": {
+          "type": "string"
+        },
+        "vminsertAudience": {
+          "type": "string"
+        },
+        "vminsertURL": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccount": {
+      "description": "ServiceAccount",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "ServiceAccount",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountBinding": {
+      "description": "ServiceAccountBinding",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountBindingSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountBindingStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "ServiceAccountBinding",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountBindingList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountBinding",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "ServiceAccountBindingList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountBindingSpec": {
+      "description": "ServiceAccountBindingSpec defines the desired state of ServiceAccountBinding",
+      "properties": {
+        "awsAssumeRoleARNs": {
+          "description": "a list of AWS IAM roles' arn which can be assumed by the AWS IAM role created for the service account",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "enableIamRoleCreation": {
+          "description": "Whether to create an IAM account for the service account, and it will create an IAM Role in cloud vendors(aws, gcp or azure) for the service account, default to false.",
+          "type": "boolean"
+        },
+        "poolMemberRef": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.PoolMemberReference",
+          "default": {},
+          "description": "refers to a PoolMember in the current namespace or other namespaces"
+        },
+        "serviceAccountName": {
+          "description": "refers to the ServiceAccount under the same namespace as this binding object",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountBindingStatus": {
+      "description": "ServiceAccountBindingStatus defines the observed state of ServiceAccountBinding",
+      "properties": {
+        "cloudIdentity": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CloudIdentity",
+          "description": "CloudIdentity identifies the provisioned cloud principal for this binding. Check CloudIdentityReady for the current generation before using it to grant access."
+        },
+        "conditions": {
+          "description": "Conditions is an array of current observed service account binding conditions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccount",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "ServiceAccountList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountSpec": {
+      "description": "ServiceAccountSpec defines the desired state of ServiceAccount",
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ServiceAccountStatus": {
+      "description": "ServiceAccountStatus defines the observed state of ServiceAccount",
+      "properties": {
+        "conditions": {
+          "description": "Conditions is an array of current observed service account conditions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "privateKeyData": {
+          "description": "PrivateKeyData provides the private key data (in base-64 format) for authentication purposes",
+          "type": "string"
+        },
+        "privateKeyType": {
+          "description": "PrivateKeyType indicates the type of private key information",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Srn": {
+      "description": "Srn Deprecated",
+      "properties": {
+        "cluster": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "string"
+        },
+        "subscription": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        },
+        "topicDomain": {
+          "type": "string"
+        },
+        "topicName": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Subject": {
+      "properties": {
+        "apiGroup": {
+          "default": "",
+          "type": "string"
+        },
+        "kind": {
+          "default": "",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "apiGroup"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Suspension": {
+      "properties": {
+        "reason": {
+          "default": "",
+          "description": "Describes reason for suspension",
+          "type": "string"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "When the suspension happened"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.TUCapacitySignalStatus": {
+      "description": "TUCapacitySignalStatus explains one signal behind the latest TU decision.",
+      "properties": {
+        "dimension": {
+          "default": "",
+          "type": "string"
+        },
+        "fresh": {
+          "default": false,
+          "type": "boolean"
+        },
+        "requiredTU": {
+          "default": 0,
+          "format": "int32",
+          "type": "integer"
+        },
+        "usage": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "usage",
+        "requiredTU",
+        "fresh"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.TUWeeklySchedule": {
+      "properties": {
+        "days": {
+          "description": "Days selects the weekdays on which this schedule starts.",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
+        "endTime": {
+          "default": "",
+          "description": "EndTime is a local wall-clock time in HH:mm format. A value earlier than StartTime represents an overnight window ending on the next day.",
+          "type": "string"
+        },
+        "minTU": {
+          "default": 0,
+          "description": "MinTU is the ready-capacity floor while this schedule is active.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "name": {
+          "default": "",
+          "description": "Name uniquely identifies the schedule within the cluster.",
+          "type": "string"
+        },
+        "startTime": {
+          "default": "",
+          "description": "StartTime is a local wall-clock time in HH:mm format.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "days",
+        "startTime",
+        "endTime",
+        "minTU"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Toleration": {
+      "description": "The workload this Toleration is attached to tolerates any taint that matches the triple \u003ckey,value,effect\u003e using the matching operator \u003coperator\u003e.",
+      "properties": {
+        "effect": {
+          "description": "Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and PreferNoSchedule.",
+          "type": "string"
+        },
+        "key": {
+          "description": "Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.",
+          "type": "string"
+        },
+        "operator": {
+          "description": "Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a workload can tolerate all taints of a particular category.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.TopologyAware": {
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Unity": {
+      "properties": {
+        "catalogName": {
+          "description": "CatalogName is the name of the catalog in Unity Catalog that contains your tables.",
+          "type": "string"
+        },
+        "custom": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "Custom accepts custom configurations.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Name is the catalog config's name, this is for unity catalog",
+          "type": "string"
+        },
+        "schemaName": {
+          "description": "SchemaName is the catalog config's schema name, this is for unity catalog",
+          "type": "string"
+        },
+        "secret": {
+          "description": "Secret is the catalog's secret name",
+          "type": "string"
+        },
+        "uri": {
+          "default": "",
+          "description": "URI is the catalog's URI",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Volume": {
+      "description": "Volume",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.VolumeSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.VolumeStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "Volume",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.VolumeList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Volume",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "VolumeList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.VolumeReference": {
+      "description": "VolumeReference is a reference to a volume with a given name.",
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.VolumeSpec": {
+      "properties": {
+        "aws": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.AWSSpec"
+        },
+        "bucket": {
+          "default": "",
+          "description": "Bucket is the volume bucket",
+          "type": "string"
+        },
+        "gcp": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.GCPSpec"
+        },
+        "path": {
+          "default": "",
+          "description": "Path is the volume path",
+          "type": "string"
+        },
+        "region": {
+          "default": "",
+          "description": "Region is the AWS/GCP/AZURE region",
+          "type": "string"
+        },
+        "type": {
+          "default": "",
+          "description": "Type is the volume type Supported types: aws, azure, gcp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "bucket",
+        "path"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.VolumeStatus": {
+      "properties": {
+        "conditions": {
+          "description": "Conditions is an array of current observed pool conditions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Window": {
+      "properties": {
+        "duration": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration",
+          "description": "StartTime define the maintenance execution duration"
+        },
+        "startTime": {
+          "default": "",
+          "description": "StartTime define the maintenance execution start time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "startTime",
+        "duration"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.WorkloadPushGrantStatus": {
+      "properties": {
+        "historyUnknown": {
+          "description": "HistoryUnknown indicates that earlier broker writes may not have been recorded.",
+          "type": "boolean"
+        },
+        "pulsarClusters": {
+          "additionalProperties": {
+            "default": false,
+            "type": "boolean"
+          },
+          "description": "PulsarClusters maps cluster UIDs to whether a grant may still exist. An entry is set before a broker write and cleared only after confirmed revocation. A false entry records a completed revocation for a binding with unknown history.",
+          "type": "object",
+          "x-kubernetes-map-type": "atomic"
+        },
+        "workspaceHistoryKnown": {
+          "description": "WorkspaceHistoryKnown distinguishes an empty Workspace inventory from bindings that may have been delivered before Workspace tracking was enabled.",
+          "type": "boolean"
+        },
+        "workspaces": {
+          "additionalProperties": {
+            "default": false,
+            "type": "boolean"
+          },
+          "description": "Workspaces tracks possible and revoked grants by Workspace UID, like PulsarClusters.",
+          "type": "object",
+          "x-kubernetes-map-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.ZooKeeperSetReference": {
+      "description": "ZooKeeperSetReference is a fully-qualified reference to a ZooKeeperSet with a given name.",
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "io.k8s.apimachinery.pkg.api.resource.Quantity": {
+      "description": "Quantity is a fixed-point representation of a number. It provides convenient marshaling/unmarshaling in JSON and YAML, in addition to String() and AsInt64() accessors.\n\nThe serialization format is:\n\n``` \u003cquantity\u003e        ::= \u003csignedNumber\u003e\u003csuffix\u003e\n\n\t(Note that \u003csuffix\u003e may be empty, from the \"\" case in \u003cdecimalSI\u003e.)\n\n\u003cdigit\u003e           ::= 0 | 1 | ... | 9 \u003cdigits\u003e          ::= \u003cdigit\u003e | \u003cdigit\u003e\u003cdigits\u003e \u003cnumber\u003e          ::= \u003cdigits\u003e | \u003cdigits\u003e.\u003cdigits\u003e | \u003cdigits\u003e. | .\u003cdigits\u003e \u003csign\u003e            ::= \"+\" | \"-\" \u003csignedNumber\u003e    ::= \u003cnumber\u003e | \u003csign\u003e\u003cnumber\u003e \u003csuffix\u003e          ::= \u003cbinarySI\u003e | \u003cdecimalExponent\u003e | \u003cdecimalSI\u003e \u003cbinarySI\u003e        ::= Ki | Mi | Gi | Ti | Pi | Ei\n\n\t(International System of units; See: http://physics.nist.gov/cuu/Units/binary.html)\n\n\u003cdecimalSI\u003e       ::= m | \"\" | k | M | G | T | P | E\n\n\t(Note that 1024 = 1Ki but 1000 = 1k; I didn't choose the capitalization.)\n\n\u003cdecimalExponent\u003e ::= \"e\" \u003csignedNumber\u003e | \"E\" \u003csignedNumber\u003e ```\n\nNo matter which of the three exponent forms is used, no quantity may represent a number greater than 2^63-1 in magnitude, nor may it have more than 3 decimal places. Numbers larger or more precise will be capped or rounded up. (E.g.: 0.1m will rounded up to 1m.) This may be extended in the future if we require larger or smaller quantities.\n\nWhen a Quantity is parsed from a string, it will remember the type of suffix it had, and will use the same type again when it is serialized.\n\nBefore serializing, Quantity will be put in \"canonical form\". This means that Exponent/suffix will be adjusted up or down (with a corresponding increase or decrease in Mantissa) such that:\n\n- No precision is lost - No fractional digits will be emitted - The exponent (or suffix) is as large as possible.\n\nThe sign will be omitted unless the number is negative.\n\nExamples:\n\n- 1.5 will be serialized as \"1500m\" - 1.5Gi will be serialized as \"1536Mi\"\n\nNote that the quantity will NEVER be internally represented by a floating point number. That is the whole point of this exercise.\n\nNon-canonical values will still parse as long as they are well formed, but will be re-emitted in their canonical form. (So always use canonical form, or don't diff.)\n\nThis format is intended to make it difficult to use these numbers without writing some sort of special handling code in the hopes that that will cause implementors to also use a fixed point implementation.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "x-kubernetes-v2-schema": {
+        "description": "Quantity is a fixed-point representation of a number. It provides convenient marshaling/unmarshaling in JSON and YAML, in addition to String() and AsInt64() accessors.\n\nThe serialization format is:\n\n``` \u003cquantity\u003e        ::= \u003csignedNumber\u003e\u003csuffix\u003e\n\n\t(Note that \u003csuffix\u003e may be empty, from the \"\" case in \u003cdecimalSI\u003e.)\n\n\u003cdigit\u003e           ::= 0 | 1 | ... | 9 \u003cdigits\u003e          ::= \u003cdigit\u003e | \u003cdigit\u003e\u003cdigits\u003e \u003cnumber\u003e          ::= \u003cdigits\u003e | \u003cdigits\u003e.\u003cdigits\u003e | \u003cdigits\u003e. | .\u003cdigits\u003e \u003csign\u003e            ::= \"+\" | \"-\" \u003csignedNumber\u003e    ::= \u003cnumber\u003e | \u003csign\u003e\u003cnumber\u003e \u003csuffix\u003e          ::= \u003cbinarySI\u003e | \u003cdecimalExponent\u003e | \u003cdecimalSI\u003e \u003cbinarySI\u003e        ::= Ki | Mi | Gi | Ti | Pi | Ei\n\n\t(International System of units; See: http://physics.nist.gov/cuu/Units/binary.html)\n\n\u003cdecimalSI\u003e       ::= m | \"\" | k | M | G | T | P | E\n\n\t(Note that 1024 = 1Ki but 1000 = 1k; I didn't choose the capitalization.)\n\n\u003cdecimalExponent\u003e ::= \"e\" \u003csignedNumber\u003e | \"E\" \u003csignedNumber\u003e ```\n\nNo matter which of the three exponent forms is used, no quantity may represent a number greater than 2^63-1 in magnitude, nor may it have more than 3 decimal places. Numbers larger or more precise will be capped or rounded up. (E.g.: 0.1m will rounded up to 1m.) This may be extended in the future if we require larger or smaller quantities.\n\nWhen a Quantity is parsed from a string, it will remember the type of suffix it had, and will use the same type again when it is serialized.\n\nBefore serializing, Quantity will be put in \"canonical form\". This means that Exponent/suffix will be adjusted up or down (with a corresponding increase or decrease in Mantissa) such that:\n\n- No precision is lost - No fractional digits will be emitted - The exponent (or suffix) is as large as possible.\n\nThe sign will be omitted unless the number is negative.\n\nExamples:\n\n- 1.5 will be serialized as \"1500m\" - 1.5Gi will be serialized as \"1536Mi\"\n\nNote that the quantity will NEVER be internally represented by a floating point number. That is the whole point of this exercise.\n\nNon-canonical values will still parse as long as they are well formed, but will be re-emitted in their canonical form. (So always use canonical form, or don't diff.)\n\nThis format is intended to make it difficult to use these numbers without writing some sort of special handling code in the hopes that that will cause implementors to also use a fixed point implementation.",
+        "type": "string"
+      }
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.Condition": {
+      "description": "Condition contains details for one aspect of the current state of this API Resource.",
+      "properties": {
+        "lastTransitionTime": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable."
+        },
+        "message": {
+          "default": "",
+          "description": "message is a human readable message indicating details about the transition. This may be an empty string.",
+          "type": "string"
+        },
+        "observedGeneration": {
+          "description": "observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "reason": {
+          "default": "",
+          "description": "reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.",
+          "type": "string"
+        },
+        "status": {
+          "default": "",
+          "description": "status of the condition, one of True, False, Unknown.",
+          "type": "string"
+        },
+        "type": {
+          "default": "",
+          "description": "type of condition in CamelCase or in foo.example.com/CamelCase.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "status",
+        "lastTransitionTime",
+        "reason",
+        "message"
+      ],
+      "type": "object"
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.Duration": {
+      "description": "Duration is a wrapper around time.Duration which supports correct marshaling to YAML and JSON. In particular, it marshals into strings, which can be used as map keys in json.",
+      "type": "string"
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.FieldsV1": {
+      "description": "FieldsV1 stores a set of fields in a data structure like a Trie, in JSON format.\n\nEach key is either a '.' representing the field itself, and will always map to an empty set, or a string representing a sub-field or item. The string will follow one of these four formats: 'f:\u003cname\u003e', where \u003cname\u003e is the name of a field in a struct, or key in a map 'v:\u003cvalue\u003e', where \u003cvalue\u003e is the exact json formatted value of a list item 'i:\u003cindex\u003e', where \u003cindex\u003e is position of a item in a list 'k:\u003ckeys\u003e', where \u003ckeys\u003e is a map of  a list item's key fields to their unique values If a key maps to an empty Fields value, the field that key represents is part of the set.\n\nThe exact format is defined in sigs.k8s.io/structured-merge-diff",
+      "type": "object"
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta": {
+      "description": "ListMeta describes metadata that synthetic resources must have, including lists and various status objects. A resource may have only one of {ObjectMeta, ListMeta}.",
+      "properties": {
+        "continue": {
+          "description": "continue may be set if the user set a limit on the number of items returned, and indicates that the server has more data available. The value is opaque and may be used to issue another request to the endpoint that served this list to retrieve the next set of available objects. Continuing a consistent list may not be possible if the server configuration has changed or more than a few minutes have passed. The resourceVersion field returned when using this continue value will be identical to the value in the first response, unless you have received this token from an error message.",
+          "type": "string"
+        },
+        "remainingItemCount": {
+          "description": "remainingItemCount is the number of subsequent items in the list which are not included in this list response. If the list request contained label or field selectors, then the number of remaining items is unknown and the field will be left unset and omitted during serialization. If the list is complete (either because it is not chunking or because this is the last chunk), then there are no more remaining items and this field will be left unset and omitted during serialization. Servers older than v1.15 do not set this field. The intended use of the remainingItemCount is *estimating* the size of a collection. Clients should not rely on the remainingItemCount to be set or to be exact.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "resourceVersion": {
+          "description": "String that identifies the server's internal version of this object that can be used by clients to determine when objects have changed. Value must be treated as opaque by clients and passed unmodified back to the server. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency",
+          "type": "string"
+        },
+        "selfLink": {
+          "description": "Deprecated: selfLink is a legacy read-only field that is no longer populated by the system.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.ManagedFieldsEntry": {
+      "description": "ManagedFieldsEntry is a workflow-id, a FieldSet and the group version of the resource that the fieldset applies to.",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the version of this resource that this field set applies to. The format is \"group/version\" just like the top-level APIVersion field. It is necessary to track the version of a field set because it cannot be automatically converted.",
+          "type": "string"
+        },
+        "fieldsType": {
+          "description": "FieldsType is the discriminator for the different fields format and version. There is currently only one possible value: \"FieldsV1\"",
+          "type": "string"
+        },
+        "fieldsV1": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.FieldsV1",
+          "description": "FieldsV1 holds the first JSON version format as described in the \"FieldsV1\" type."
+        },
+        "manager": {
+          "description": "Manager is an identifier of the workflow managing these fields.",
+          "type": "string"
+        },
+        "operation": {
+          "description": "Operation is the type of operation which lead to this ManagedFieldsEntry being created. The only valid values for this field are 'Apply' and 'Update'.",
+          "type": "string"
+        },
+        "subresource": {
+          "description": "Subresource is the name of the subresource used to update that object, or empty string if the object was updated through the main resource. The value of this field is used to distinguish between managers, even if they share the same name. For example, a status update will be distinct from a regular update using the same manager name. Note that the APIVersion field is not related to the Subresource field and it always corresponds to the version of the main resource.",
+          "type": "string"
+        },
+        "time": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "Time is the timestamp of when the ManagedFields entry was added. The timestamp will also be updated if a field is added, the manager changes any of the owned fields value or removes a field. The timestamp does not update when a field is removed from the entry because another manager took it over."
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta": {
+      "description": "ObjectMeta is metadata that all persisted resources must have, which includes all objects users must create.",
+      "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations",
+          "type": "object"
+        },
+        "creationTimestamp": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "CreationTimestamp is a timestamp representing the server time when this object was created. It is not guaranteed to be set in happens-before order across separate operations. Clients may not set this value. It is represented in RFC3339 form and is in UTC.\n\nPopulated by the system. Read-only. Null for lists. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata"
+        },
+        "deletionGracePeriodSeconds": {
+          "description": "Number of seconds allowed for this object to gracefully terminate before it will be removed from the system. Only set when deletionTimestamp is also set. May only be shortened. Read-only.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "deletionTimestamp": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "DeletionTimestamp is RFC 3339 date and time at which this resource will be deleted. This field is set by the server when a graceful deletion is requested by the user, and is not directly settable by a client. The resource is expected to be deleted (no longer visible from resource lists, and not reachable by name) after the time in this field, once the finalizers list is empty. As long as the finalizers list contains items, deletion is blocked. Once the deletionTimestamp is set, this value may not be unset or be set further into the future, although it may be shortened or the resource may be deleted prior to this time. For example, a user may request that a pod is deleted in 30 seconds. The Kubelet will react by sending a graceful termination signal to the containers in the pod. After that 30 seconds, the Kubelet will send a hard termination signal (SIGKILL) to the container and after cleanup, remove the pod from the API. In the presence of network partitions, this object may still exist after this timestamp, until an administrator or automated process can determine the resource is fully terminated. If not set, graceful deletion of the object has not been requested.\n\nPopulated by the system when a graceful deletion is requested. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata"
+        },
+        "finalizers": {
+          "description": "Must be empty before the object is deleted from the registry. Each entry is an identifier for the responsible component that will remove the entry from the list. If the deletionTimestamp of the object is non-nil, entries in this list can only be removed. Finalizers may be processed and removed in any order.  Order is NOT enforced because it introduces significant risk of stuck finalizers. finalizers is a shared field, any actor with permission can reorder it. If the finalizer list is processed in order, then this can lead to a situation in which the component responsible for the first finalizer in the list is waiting for a signal (field value, external system, or other) produced by a component responsible for a finalizer later in the list, resulting in a deadlock. Without enforced ordering finalizers are free to order amongst themselves and are not vulnerable to ordering changes in the list.",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "generateName": {
+          "description": "GenerateName is an optional prefix, used by the server, to generate a unique name ONLY IF the Name field has not been provided. If this field is used, the name returned to the client will be different than the name passed. This value will also be combined with a unique suffix. The provided value has the same validation rules as the Name field, and may be truncated by the length of the suffix required to make the value unique on the server.\n\nIf this field is specified and the generated name exists, the server will return a 409.\n\nApplied only if Name is not specified. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#idempotency",
+          "type": "string"
+        },
+        "generation": {
+          "description": "A sequence number representing a specific generation of the desired state. Populated by the system. Read-only.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "labels": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels",
+          "type": "object"
+        },
+        "managedFields": {
+          "description": "ManagedFields maps workflow-id and version to the set of fields that are managed by that workflow. This is mostly for internal housekeeping, and users typically shouldn't need to set or understand this field. A workflow can be the user's name, a controller's name, or the name of a specific apply path like \"ci-cd\". The set of fields is always in the version that the workflow used when modifying the object.",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ManagedFieldsEntry",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "name": {
+          "description": "Name must be unique within a namespace. Is required when creating resources, although some resources may allow a client to request the generation of an appropriate name automatically. Name is primarily intended for creation idempotence and configuration definition. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names",
+          "type": "string"
+        },
+        "namespace": {
+          "description": "Namespace defines the space within which each name must be unique. An empty namespace is equivalent to the \"default\" namespace, but \"default\" is the canonical representation. Not all objects are required to be scoped to a namespace - the value of this field for those objects will be empty.\n\nMust be a DNS_LABEL. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces",
+          "type": "string"
+        },
+        "ownerReferences": {
+          "description": "List of objects depended by this object. If ALL objects in the list have been deleted, this object will be garbage collected. If this object is managed by a controller, then an entry in this list will point to this controller, with the controller field set to true. There cannot be more than one managing controller.",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.OwnerReference",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "uid"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "uid",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "resourceVersion": {
+          "description": "An opaque value that represents the internal version of this object that can be used by clients to determine when objects have changed. May be used for optimistic concurrency, change detection, and the watch operation on a resource or set of resources. Clients must treat these values as opaque and passed unmodified back to the server. They may only be valid for a particular resource or set of resources.\n\nPopulated by the system. Read-only. Value must be treated as opaque by clients and . More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency",
+          "type": "string"
+        },
+        "selfLink": {
+          "description": "Deprecated: selfLink is a legacy read-only field that is no longer populated by the system.",
+          "type": "string"
+        },
+        "uid": {
+          "description": "UID is the unique in time and space value for this object. It is typically generated by the server on successful creation of a resource and is not allowed to change on PUT operations.\n\nPopulated by the system. Read-only. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.OwnerReference": {
+      "description": "OwnerReference contains enough information to let you identify an owning object. An owning object must be in the same namespace as the dependent, or be cluster-scoped, so there is no namespace field.",
+      "properties": {
+        "apiVersion": {
+          "default": "",
+          "description": "API version of the referent.",
+          "type": "string"
+        },
+        "blockOwnerDeletion": {
+          "description": "If true, AND if the owner has the \"foregroundDeletion\" finalizer, then the owner cannot be deleted from the key-value store until this reference is removed. See https://kubernetes.io/docs/concepts/architecture/garbage-collection/#foreground-deletion for how the garbage collector interacts with this field and enforces the foreground deletion. Defaults to false. To set this field, a user needs \"delete\" permission of the owner, otherwise 422 (Unprocessable Entity) will be returned.",
+          "type": "boolean"
+        },
+        "controller": {
+          "description": "If true, this reference points to the managing controller.",
+          "type": "boolean"
+        },
+        "kind": {
+          "default": "",
+          "description": "Kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "description": "Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names",
+          "type": "string"
+        },
+        "uid": {
+          "default": "",
+          "description": "UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids",
+          "type": "string"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "kind",
+        "name",
+        "uid"
+      ],
+      "type": "object",
+      "x-kubernetes-map-type": "atomic"
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.Time": {
+      "description": "Time is a wrapper around time.Time which supports correct marshaling to YAML and JSON.  Wrappers are provided for many of the factory methods that the time package offers.",
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "info": {
+    "title": "StreamNative Cloud API, cloud.streamnative.io/v1alpha1 (SDK subset)",
+    "version": "v1alpha1"
+  },
+  "paths": {},
+  "swagger": "2.0"
+}
