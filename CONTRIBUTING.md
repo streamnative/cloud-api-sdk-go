@@ -19,6 +19,30 @@ and we will fix it at the source.
 Everything else is hand-written and open to pull requests: `auth/`, `config/`,
 `examples/`, `internal/`, the docs and the CI configuration.
 
+## Opening a sync pull request by hand (maintainers)
+
+Until sync pull requests are opened automatically, a maintainer opens them
+from the checked tree of a sync run: the generated `apis/`, `clientset/` and
+`openapi/` directories, verified before they are handed over. Change nothing
+else in the same pull request.
+
+```sh
+git fetch origin
+git switch -c sync/$(date -u +%F) origin/main
+rm -rf apis clientset openapi
+cp -R <checked-tree>/apis <checked-tree>/clientset <checked-tree>/openapi .
+git status --short -- . ':!apis' ':!clientset' ':!openapi'   # must print nothing
+make all
+git add apis clientset openapi
+git commit -m "Sync API types ($(date -u +%F))"
+git push origin HEAD
+gh pr create --base main --title "Sync API types ($(date -u +%F))"
+```
+
+If `make all` fails because the generated code needs a newer dependency,
+update `go.mod` in a pull request of its own first (see
+[Dependencies](#dependencies)).
+
 ## Checking a change
 
 You need Go (see `go.mod`) and, for `make lint`,
