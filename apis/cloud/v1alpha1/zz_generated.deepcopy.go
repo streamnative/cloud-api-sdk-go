@@ -136,11 +136,6 @@ func (in *APIKeyStatus) DeepCopyInto(out *APIKeyStatus) {
 		in, out := &in.ExpiresAt, &out.ExpiresAt
 		*out = (*in).DeepCopy()
 	}
-	if in.Token != nil {
-		in, out := &in.Token, &out.Token
-		*out = new(string)
-		**out = **in
-	}
 	if in.EncryptedToken != nil {
 		in, out := &in.EncryptedToken, &out.EncryptedToken
 		*out = new(EncryptedToken)

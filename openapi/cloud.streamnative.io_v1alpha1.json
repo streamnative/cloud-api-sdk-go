@@ -141,10 +141,6 @@
         "revokedAt": {
           "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
           "description": "ExpiresAt is a timestamp of when the key was revoked, it triggers revocation action"
-        },
-        "token": {
-          "description": "Token is the plaintext security token issued for the key.",
-          "type": "string"
         }
       },
       "type": "object"

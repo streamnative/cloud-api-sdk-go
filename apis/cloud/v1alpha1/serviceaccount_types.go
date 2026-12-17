@@ -52,6 +52,10 @@ type ServiceAccountStatus struct {
 	PrivateKeyType ServiceAccountPrivateKeyType `json:"privateKeyType,omitempty"`
 
 	// PrivateKeyData provides the private key data (in base-64 format) for authentication purposes
+	//
+	// Security: this is the service account's private key. Treat it as a
+	// credential: don't log it or store it unencrypted. It will be removed from a
+	// future version of this SDK.
 	// +optional
 	PrivateKeyData string `json:"privateKeyData,omitempty"`
 

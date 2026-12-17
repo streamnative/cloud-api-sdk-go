@@ -42,6 +42,10 @@ type Secret struct {
 	Location string `json:"location,omitempty"`
 
 	// Data  will be immutable if the Secret is encrypted, make the change in stringData instead.
+	//
+	// Security: for an encrypted Secret this holds ciphertext. Write values
+	// through stringData or binaryData, which the server encrypts; values written
+	// here directly may be stored as given.
 	Data map[string]string `json:"data,omitempty"`
 
 	// PoolMemberRef is the pool member to deploy the secret.
@@ -58,12 +62,18 @@ type Secret struct {
 	Type *corev1.SecretType `json:"type,omitempty"`
 
 	// StringData is a write-only field. The map data will be encypted and stored into the data field during admission.
+	//
+	// Security: write only. The server encrypts these values into data and never
+	// returns this field.
 	// +optional
 	StringData map[string]string `json:"stringData,omitempty"`
 
 	// BinaryData is a write-only field. Each value must be base64-encoded raw bytes.
 	// The decoded bytes will be encrypted during admission and restored as raw bytes
 	// when materialized into Kubernetes Secret data.
+	//
+	// Security: write only. The server encrypts these values into data and never
+	// returns this field.
 	// +optional
 	BinaryData map[string]string `json:"binaryData,omitempty"`
 }

@@ -100,11 +100,11 @@ type APIKeyStatus struct {
 	// +optional
 	ExpiresAt *metav1.Time `json:"expiresAt,omitempty"`
 
-	// Token is the plaintext security token issued for the key.
-	// +optional
-	Token *string `json:"token,omitempty"`
-
 	// Token is the encrypted security token issued for the key.
+	//
+	// Security: the API key's token, encrypted to the public key in
+	// spec.encryptionKey. Only the holder of the matching private key can decrypt
+	// it.
 	// +optional
 	EncryptedToken *EncryptedToken `json:"encryptedToken,omitempty"`
 
@@ -125,6 +125,9 @@ type APIKeyStatus struct {
 type EncryptedToken struct {
 	// JWE is the token as a JSON Web Encryption (JWE) message.
 	// For RSA public keys, the key encryption algorithm is RSA-OAEP, and the content encryption algorithm is AES GCM.
+	//
+	// Security: ciphertext. It decrypts only with the private key that matches the
+	// API key's spec.encryptionKey.
 	// +optional
 	JWE *string `json:"jwe,omitempty"`
 }
