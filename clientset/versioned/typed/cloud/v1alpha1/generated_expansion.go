@@ -26,6 +26,10 @@ type CloudConnectionExpansion interface{}
 
 type CloudEnvironmentExpansion interface{}
 
+type IdentityPoolExpansion interface{}
+
+type OIDCProviderExpansion interface{}
+
 type OrganizationExpansion interface{}
 
 type PoolExpansion interface{}

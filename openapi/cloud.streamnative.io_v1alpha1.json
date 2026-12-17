@@ -1424,6 +1424,144 @@
       ],
       "type": "object"
     },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.IdentityPool": {
+      "description": "IdentityPool",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.IdentityPoolSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.IdentityPoolStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "IdentityPool",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.IdentityPoolList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.IdentityPool",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "IdentityPoolList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.IdentityPoolSpec": {
+      "description": "IdentityPoolSpec defines the desired state of IdentityPool",
+      "properties": {
+        "authType": {
+          "default": "",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "type": "string"
+        },
+        "expression": {
+          "default": "",
+          "type": "string"
+        },
+        "providerName": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "providerName",
+        "expression",
+        "authType"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.IdentityPoolStatus": {
+      "description": "IdentityPoolStatus defines the desired state of IdentityPool",
+      "properties": {
+        "conditions": {
+          "description": "Conditions is an array of current observed conditions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "failedClusters": {
+          "description": "FailedClusters lists clusters whose latest synchronization failed.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.FailedCluster",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "syncedClusters": {
+          "additionalProperties": {
+            "default": 0,
+            "format": "int64",
+            "type": "integer"
+          },
+          "description": "SyncedClusters maps cluster UIDs to the resource generation successfully synchronized during the latest reconciliation. Skipped and failed clusters are excluded.",
+          "type": "object"
+        },
+        "syncedGeneration": {
+          "description": "SyncedGeneration is the last generation successfully synchronized to all eligible clusters.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.KafkaAttributes": {
       "properties": {
         "consumerGroup": {
@@ -1509,6 +1647,146 @@
         "tokenLifetimeSeconds": {
           "description": "TokenLifetimeSeconds access token lifetime (in seconds) for the API. Default value is 86,400 seconds (24 hours). Maximum value is 2,592,000 seconds (30 days) Document link: https://auth0.com/docs/secure/tokens/access-tokens/update-access-token-lifetime",
           "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OIDCProvider": {
+      "description": "OIDCProvider",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OIDCProviderSpec",
+          "default": {}
+        },
+        "status": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OIDCProviderStatus",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "OIDCProvider",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OIDCProviderList": {
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OIDCProvider",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta",
+          "default": {}
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.streamnative.io",
+          "kind": "OIDCProviderList",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OIDCProviderSpec": {
+      "description": "OIDCProviderSpec defines the desired state of OIDCProvider",
+      "properties": {
+        "cloudEnvironmentName": {
+          "description": "CloudEnvironmentName enrolls the Kubernetes issuer for the same-name PoolMember in the provider's organization. The association is immutable.",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "type": "string"
+        },
+        "discoveryUrl": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "discoveryUrl"
+      ],
+      "type": "object"
+    },
+    "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.OIDCProviderStatus": {
+      "description": "OIDCProviderStatus defines the observed state of OIDCProvider",
+      "properties": {
+        "cloudEnvironmentUID": {
+          "description": "CloudEnvironmentUID is the environment UID recorded at enrollment.",
+          "type": "string"
+        },
+        "conditions": {
+          "description": "Conditions is an array of current observed conditions.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Condition",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "failedClusters": {
+          "description": "FailedClusters lists clusters whose latest synchronization failed.",
+          "items": {
+            "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.FailedCluster",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "poolMemberUID": {
+          "description": "PoolMemberUID is the PoolMember UID recorded at enrollment.",
+          "type": "string"
+        },
+        "syncedClusters": {
+          "additionalProperties": {
+            "default": 0,
+            "format": "int64",
+            "type": "integer"
+          },
+          "description": "SyncedClusters maps cluster UIDs to the resource generation successfully synchronized during the latest reconciliation. Skipped and failed clusters are excluded.",
+          "type": "object"
+        },
+        "syncedGeneration": {
+          "description": "SyncedGeneration is the last generation successfully synchronized to all eligible clusters.",
+          "format": "int64",
           "type": "integer"
         }
       },

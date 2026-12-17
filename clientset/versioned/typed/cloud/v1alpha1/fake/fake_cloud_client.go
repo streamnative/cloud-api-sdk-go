@@ -44,6 +44,14 @@ func (c *FakeCloudV1alpha1) CloudEnvironments(namespace string) v1alpha1.CloudEn
 	return newFakeCloudEnvironments(c, namespace)
 }
 
+func (c *FakeCloudV1alpha1) IdentityPools(namespace string) v1alpha1.IdentityPoolInterface {
+	return newFakeIdentityPools(c, namespace)
+}
+
+func (c *FakeCloudV1alpha1) OIDCProviders(namespace string) v1alpha1.OIDCProviderInterface {
+	return newFakeOIDCProviders(c, namespace)
+}
+
 func (c *FakeCloudV1alpha1) Organizations() v1alpha1.OrganizationInterface {
 	return newFakeOrganizations(c)
 }

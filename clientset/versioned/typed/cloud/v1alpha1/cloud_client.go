@@ -32,6 +32,8 @@ type CloudV1alpha1Interface interface {
 	CatalogsGetter
 	CloudConnectionsGetter
 	CloudEnvironmentsGetter
+	IdentityPoolsGetter
+	OIDCProvidersGetter
 	OrganizationsGetter
 	PoolsGetter
 	PoolMembersGetter
@@ -65,6 +67,14 @@ func (c *CloudV1alpha1Client) CloudConnections(namespace string) CloudConnection
 
 func (c *CloudV1alpha1Client) CloudEnvironments(namespace string) CloudEnvironmentInterface {
 	return newCloudEnvironments(c, namespace)
+}
+
+func (c *CloudV1alpha1Client) IdentityPools(namespace string) IdentityPoolInterface {
+	return newIdentityPools(c, namespace)
+}
+
+func (c *CloudV1alpha1Client) OIDCProviders(namespace string) OIDCProviderInterface {
+	return newOIDCProviders(c, namespace)
 }
 
 func (c *CloudV1alpha1Client) Organizations() OrganizationInterface {

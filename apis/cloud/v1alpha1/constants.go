@@ -48,12 +48,17 @@ const (
 	VolumeTypeAWS                VolumeType               = "aws"
 	VolumeTypeAzure              VolumeType               = "azure"
 	VolumeTypeGCP                VolumeType               = "gcp"
+	AuthTypeToken                string                   = "token"
+	AuthTypeMTLS                 string                   = "mtls"
+	AuthTypeBasic                string                   = "basic"
 
 	AnnotationVolumeAttachCluster            = "cloud.streamnative.io/volume-attach-cluster"
 	PublicAccess                  AccessType = "public"
 	PrivateAccess                 AccessType = "private"
 	// AnnotationAuthMode is used to indicate auth mode. "v2" means using AuthV2 (Global APIKey)
-	AnnotationAuthMode    = "cloud.streamnative.io/auth"
-	AnnotationCloudEngine = "cloud.streamnative.io/engine"
-	URSAEngine            = "ursa"
+	AnnotationAuthMode         = "cloud.streamnative.io/auth"
+	AnnotationCloudEngine      = "cloud.streamnative.io/engine"
+	URSAEngine                 = "ursa"
+	AnnotationSecretEncryption = "cloud.streamnative.io/secret-encryption"
+	AnnotationKMSEncryptedDEK  = "cloud.streamnative.io/kms-encrypted-dek"
 )
