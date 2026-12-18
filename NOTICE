@@ -1,0 +1,10 @@
+StreamNative Cloud API Go SDK
+Copyright 2026 StreamNative, Inc.
+
+This product includes software developed at StreamNative (https://streamnative.io/).
+
+Parts of the auth package (auth/keyfile.go, auth/exchange.go and
+auth/clientcredentials.go) are derived from the pkg/auth package of
+StreamNative MCP Server
+(https://github.com/streamnative/streamnative-mcp-server), Copyright 2026
+StreamNative, licensed under the Apache License, Version 2.0.

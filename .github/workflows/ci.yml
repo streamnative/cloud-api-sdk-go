@@ -1,0 +1,150 @@
+name: CI
+
+# Pull request checks only. Releases are not built here.
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.10"
+          cache: false
+
+      - name: Verify modules
+        run: go mod verify
+
+      - name: Build
+        run: go build ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Unit tests
+        run: go test -race -count=1 ./...
+
+      # The round trip and the examples import the generated API types, so
+      # they are separate modules, built once those types are present.
+      - name: OpenAPI round trip and examples
+        run: |
+          set -euo pipefail
+          if [ ! -d apis/cloud/v1alpha1 ] || [ ! -d openapi ]; then
+            echo "::notice::Generated API types are not in the repository yet; skipping the round trip and the examples."
+            exit 0
+          fi
+          cd internal/roundtrip/apitypes
+          go mod verify
+          go vet ./...
+          go test -count=1 -v ./...
+          cd ../../../examples
+          go mod verify
+          go build ./...
+          go vet ./...
+          go test -race -count=1 ./...
+
+  # A dependency change is always its own pull request, reviewed by a
+  # maintainer. A sync of the generated directories must not carry one.
+  scope:
+    name: Generated code and dependencies apart
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The merge commit and its first parent, the base branch.
+          fetch-depth: 2
+
+      - name: Check changed paths
+        run: |
+          set -euo pipefail
+          changed="$(git diff --name-only HEAD^1 HEAD)"
+          generated="$(printf '%s\n' "$changed" | grep -E '^(apis|clientset|openapi)/' || true)"
+          modules="$(printf '%s\n' "$changed" | grep -E '(^|/)go\.(mod|sum)$' || true)"
+          if [ -n "$generated" ] && [ -n "$modules" ]; then
+            echo "::error::This pull request changes generated code and go.mod/go.sum together. Change dependencies in a separate pull request."
+            printf '%s\n' "$modules"
+            exit 1
+          fi
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      LINT_VERSION: "2.15.0"
+      LINT_SHA256: "9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea"
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.10"
+          cache: false
+
+      - name: Install golangci-lint
+        run: |
+          set -euo pipefail
+          tarball="$RUNNER_TEMP/golangci-lint.tar.gz"
+          curl -fsSL -o "$tarball" \
+            "https://github.com/golangci/golangci-lint/releases/download/v${LINT_VERSION}/golangci-lint-${LINT_VERSION}-linux-amd64.tar.gz"
+          echo "${LINT_SHA256}  ${tarball}" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$tarball" -C "$RUNNER_TEMP/bin" --strip-components 1 --wildcards '*/golangci-lint'
+
+      - name: Check formatting
+        run: |
+          set -euo pipefail
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "$unformatted"
+            echo "run gofmt -w ."
+            exit 1
+          fi
+
+      - name: golangci-lint
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/bin/golangci-lint" run --timeout=5m ./...
+
+      # go.mod lists what the generated clientset needs, so the modules are
+      # tidy, and the separate modules build, only once the generated
+      # directories are present.
+      - name: go.mod tidy and lint of the separate modules
+        run: |
+          set -euo pipefail
+          if [ ! -d apis/cloud/v1alpha1 ]; then
+            echo "::notice::Generated API types are not in the repository yet; skipping."
+            exit 0
+          fi
+          go mod tidy -diff
+          for m in internal/roundtrip/apitypes examples; do
+            (cd "$m" && go mod tidy -diff && "$RUNNER_TEMP/bin/golangci-lint" run --timeout=5m ./...)
+          done
