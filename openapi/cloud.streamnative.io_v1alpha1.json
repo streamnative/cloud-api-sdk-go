@@ -533,6 +533,10 @@
     "com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.CatalogSpec": {
       "description": "CatalogSpec defines the desired state of Catalog",
       "properties": {
+        "basin": {
+          "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.Iceberg",
+          "description": "Basin is the catalog config for Cloudflare Basin catalog"
+        },
         "bigLake": {
           "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.BigLake",
           "description": "BigLake is the catalog config for Google BigLake Iceberg REST catalog"

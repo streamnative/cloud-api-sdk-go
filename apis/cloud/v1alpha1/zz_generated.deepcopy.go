@@ -662,6 +662,11 @@ func (in *CatalogSpec) DeepCopyInto(out *CatalogSpec) {
 		*out = new(Iceberg)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.Basin != nil {
+		in, out := &in.Basin, &out.Basin
+		*out = new(Iceberg)
+		(*in).DeepCopyInto(*out)
+	}
 	return
 }
 

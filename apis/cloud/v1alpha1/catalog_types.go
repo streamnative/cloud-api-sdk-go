@@ -81,6 +81,11 @@ type CatalogSpec struct {
 	// +optional
 	// +nullable
 	Horizon *Iceberg `json:"horizon,omitempty"`
+
+	// Basin is the catalog config for Cloudflare Basin catalog
+	// +optional
+	// +nullable
+	Basin *Iceberg `json:"basin,omitempty"`
 }
 
 type CatalogConnection struct {
