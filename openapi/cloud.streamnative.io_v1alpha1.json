@@ -124,7 +124,7 @@
         },
         "encryptedToken": {
           "$ref": "#/definitions/com.github.streamnative.cloud-api-sdk-go.apis.cloud.v1alpha1.EncryptedToken",
-          "description": "Token is the encrypted security token issued for the key."
+          "description": "Token is the encrypted security token issued for the key.\n\nSecurity: the API key's token, encrypted to the public key in spec.encryptionKey. Only the holder of the matching private key can decrypt it."
         },
         "expiresAt": {
           "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
@@ -1186,7 +1186,7 @@
       "description": "EncryptedToken is token that is encrypted using an encryption key.",
       "properties": {
         "jwe": {
-          "description": "JWE is the token as a JSON Web Encryption (JWE) message. For RSA public keys, the key encryption algorithm is RSA-OAEP, and the content encryption algorithm is AES GCM.",
+          "description": "JWE is the token as a JSON Web Encryption (JWE) message. For RSA public keys, the key encryption algorithm is RSA-OAEP, and the content encryption algorithm is AES GCM.\n\nSecurity: ciphertext. It decrypts only with the private key that matches the API key's spec.encryptionKey.",
           "type": "string"
         }
       },
@@ -3460,7 +3460,7 @@
             "default": "",
             "type": "string"
           },
-          "description": "BinaryData is a write-only field. Each value must be base64-encoded raw bytes. The decoded bytes will be encrypted during admission and restored as raw bytes when materialized into Kubernetes Secret data.",
+          "description": "BinaryData is a write-only field. Each value must be base64-encoded raw bytes. The decoded bytes will be encrypted during admission and restored as raw bytes when materialized into Kubernetes Secret data.\n\nSecurity: write only. The server encrypts these values into data and never returns this field.",
           "type": "object"
         },
         "data": {
@@ -3468,7 +3468,7 @@
             "default": "",
             "type": "string"
           },
-          "description": "Data  will be immutable if the Secret is encrypted, make the change in stringData instead.",
+          "description": "Data  will be immutable if the Secret is encrypted, make the change in stringData instead.\n\nSecurity: for an encrypted Secret this holds ciphertext. Write values through stringData or binaryData, which the server encrypts; values written here directly may be stored as given.",
           "type": "object"
         },
         "instanceName": {
@@ -3504,7 +3504,7 @@
             "default": "",
             "type": "string"
           },
-          "description": "StringData is a write-only field. The map data will be encypted and stored into the data field during admission.",
+          "description": "StringData is a write-only field. The map data will be encypted and stored into the data field during admission.\n\nSecurity: write only. The server encrypts these values into data and never returns this field.",
           "type": "object"
         },
         "tolerations": {
@@ -3819,7 +3819,7 @@
           "x-kubernetes-patch-strategy": "merge"
         },
         "privateKeyData": {
-          "description": "PrivateKeyData provides the private key data (in base-64 format) for authentication purposes",
+          "description": "PrivateKeyData provides the private key data (in base-64 format) for authentication purposes\n\nSecurity: this is the service account's private key. Treat it as a credential: don't log it or store it unencrypted. It will be removed from a future version of this SDK.",
           "type": "string"
         },
         "privateKeyType": {
