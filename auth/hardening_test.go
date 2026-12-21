@@ -23,6 +23,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"golang.org/x/oauth2"
@@ -177,6 +178,54 @@ func TestWaitersShareAFailedFetch(t *testing.T) {
 	if c := f.tokens.Load(); c > 2 {
 		t.Fatalf("token endpoint called %d times for one failure, want 1", c)
 	}
+}
+
+type slowIssuer struct {
+	requests atomic.Int32
+	delay    time.Duration
+}
+
+func (i *slowIssuer) RoundTrip(req *http.Request) (*http.Response, error) {
+	defer func() { _ = req.Body.Close() }()
+	i.requests.Add(1)
+	select {
+	case <-time.After(i.delay):
+		return nil, errors.New("expected the client to time out")
+	case <-req.Context().Done():
+		return nil, req.Context().Err()
+	}
+}
+
+func TestWaitersShareClientTimeout(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		const timeout = 100 * time.Millisecond
+		issuer := &slowIssuer{delay: 2 * timeout}
+		client := &http.Client{Transport: issuer, Timeout: timeout}
+		const endpoint = "https://issuer.example/token"
+		s, err := NewClientCredentials(endpoint, testAud, FromClientSecret("id", "secret"),
+			WithTokenEndpoint(endpoint), WithHTTPClient(client))
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		const n = 5
+		errs := make(chan error, n)
+		start := time.Now()
+		for range n {
+			go func() { _, err := s.Token(); errs <- err }()
+		}
+		for range n {
+			if err := <-errs; !errors.Is(err, context.DeadlineExceeded) {
+				t.Errorf("Token() error = %v, want a timeout", err)
+			}
+		}
+		if elapsed := time.Since(start); elapsed != timeout {
+			t.Errorf("all calls took %v, want one shared timeout of %v", elapsed, timeout)
+		}
+		if got := issuer.requests.Load(); got != 1 {
+			t.Errorf("issuer got %d requests, want 1", got)
+		}
+	})
 }
 
 type panickingCache struct{}

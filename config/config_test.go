@@ -80,8 +80,10 @@ func TestValidate(t *testing.T) {
 			t.Errorf("Validate(%+v): expected an error", c)
 		}
 	}
-	if err := Default(WithAPIServer("http://127.0.0.1:8080")).Validate(); err != nil {
-		t.Errorf("loopback http: %v", err)
+	for _, host := range []string{"127.0.0.1", "LOCALHOST", "LocalHost"} {
+		if err := Default(WithAPIServer("http://" + host + ":8080")).Validate(); err != nil {
+			t.Errorf("loopback http %q: %v", host, err)
+		}
 	}
 	if _, err := RESTConfig(Default(WithAPIServer("http://api.example")), auth.FromClientSecret("a", "b")); err == nil {
 		t.Error("RESTConfig accepted an http API server")
@@ -160,6 +162,50 @@ type staticSource string
 
 func (s staticSource) Token() (*oauth2.Token, error) {
 	return &oauth2.Token{AccessToken: string(s)}, nil
+}
+
+type recordingTransport struct {
+	authorization string
+}
+
+func (rt *recordingTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	rt.authorization = req.Header.Get("Authorization")
+	return &http.Response{StatusCode: http.StatusOK, Body: http.NoBody}, nil
+}
+
+func TestScopedTransport(t *testing.T) {
+	for _, tc := range []struct {
+		server, target, want string
+	}{
+		{"https://API.example", "https://api.example:443", "Bearer tok"},
+		{"https://api.example:443", "https://API.example", "Bearer tok"},
+		{"http://localhost", "http://localhost:80", "Bearer tok"},
+		{"http://localhost:80", "http://localhost", "Bearer tok"},
+		{"https://[::1]", "https://[::1]:443", "Bearer tok"},
+		{"https://api.example:8443", "https://api.example:8443", "Bearer tok"},
+		{"https://api.example:8443", "https://api.example", ""},
+		{"https://api.example", "https://api.example:80", ""},
+		{"http://localhost", "http://localhost:443", ""},
+		{"https://api.example", "http://api.example", ""},
+		{"https://api.example", "https://other.example:443", ""},
+	} {
+		t.Run(tc.server+" to "+tc.target, func(t *testing.T) {
+			rc, err := RESTConfigForTokenSource(Default(WithAPIServer(tc.server)), staticSource("tok"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			rt := &recordingTransport{}
+			client := &http.Client{Transport: rc.WrapTransport(rt)}
+			resp, err := client.Get(tc.target)
+			if err != nil {
+				t.Fatal(err)
+			}
+			_ = resp.Body.Close()
+			if rt.authorization != tc.want {
+				t.Errorf("Authorization = %q, want %q", rt.authorization, tc.want)
+			}
+		})
+	}
 }
 
 func TestRESTConfigForTokenSource(t *testing.T) {

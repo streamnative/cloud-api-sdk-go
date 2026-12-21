@@ -431,8 +431,10 @@ func TestNewClientCredentialsValidation(t *testing.T) {
 			}
 		})
 	}
-	if _, err := NewClientCredentials("http://127.0.0.1:1/", testAud, creds); err != nil {
-		t.Fatalf("loopback http issuer: %v", err)
+	for _, host := range []string{"127.0.0.1", "LOCALHOST", "LocalHost"} {
+		if _, err := NewClientCredentials("http://"+host+":1/", testAud, creds); err != nil {
+			t.Errorf("loopback http issuer %q: %v", host, err)
+		}
 	}
 }
 

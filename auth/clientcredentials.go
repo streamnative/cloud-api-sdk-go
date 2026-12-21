@@ -122,8 +122,9 @@ type ClientCredentials struct {
 // flight is one fetch that concurrent callers share. done is closed when it
 // ends; err is then its result.
 type flight struct {
-	done chan struct{}
-	err  error
+	done               chan struct{}
+	err                error
+	fetcherContextDone bool
 }
 
 var _ oauth2.TokenSource = (*ClientCredentials)(nil)
@@ -218,10 +219,9 @@ func (s *ClientCredentials) TokenContext(ctx context.Context) (*oauth2.Token, er
 			s.mu.Unlock()
 			select {
 			case <-f.done:
-				// Share the flight's failure rather than retrying it
-				// once per waiter. A cancelled fetcher is not a failure
-				// of the token endpoint, so then try again.
-				if f.err != nil && !errors.Is(f.err, context.Canceled) && !errors.Is(f.err, context.DeadlineExceeded) {
+				// An HTTP client timeout can match context.DeadlineExceeded
+				// even while the initiating caller's context is live.
+				if f.err != nil && !f.fetcherContextDone {
 					return nil, f.err
 				}
 				continue
@@ -255,6 +255,7 @@ func (s *ClientCredentials) runFlight(ctx context.Context, f *flight) (tok *oaut
 	}()
 	tok, delta, err = s.fetch(ctx)
 	if err != nil {
+		f.fetcherContextDone = ctx.Err() != nil
 		return nil, err
 	}
 	return copyToken(tok), nil
