@@ -43,6 +43,11 @@ type CatalogList struct {
 
 // CatalogSpec defines the desired state of Catalog
 type CatalogSpec struct {
+	// Glue is the AWS Glue REST catalog configuration.
+	// +optional
+	// +nullable
+	Glue *Glue `json:"glue,omitempty"`
+
 	// Unity is the catalog config for unity catalog
 	// +optional
 	// +nullable
@@ -86,6 +91,25 @@ type CatalogSpec struct {
 	// +optional
 	// +nullable
 	Basin *Iceberg `json:"basin,omitempty"`
+}
+
+// Glue configures a customer-owned AWS Glue Iceberg REST catalog.
+// The Pod role signs both Glue REST and direct S3 requests.
+type Glue struct {
+	// URI is the regional Glue REST endpoint, https://glue.<region>.amazonaws.com/iceberg.
+	URI string `json:"uri"`
+
+	// CatalogID is the customer's 12-digit AWS account ID, not an S3 path or ARN.
+	CatalogID string `json:"catalogId"`
+
+	// Region is the AWS region of the customer's Glue and S3 resources.
+	Region string `json:"region"`
+
+	// Database is the existing Glue database shared with the compaction Pod role.
+	Database string `json:"database"`
+
+	// WarehousePath is the customer S3 prefix accessed directly by the Pod role.
+	WarehousePath string `json:"warehousePath"`
 }
 
 type CatalogConnection struct {
