@@ -151,7 +151,7 @@ func (c Config) apiServerURL() (*url.URL, error) {
 }
 
 func isLoopback(host string) bool {
-	if host == "localhost" {
+	if strings.EqualFold(host, "localhost") {
 		return true
 	}
 	ip := net.ParseIP(host)
@@ -215,7 +215,7 @@ func RESTConfigForTokenSource(c Config, ts oauth2.TokenSource) (*rest.Config, er
 		WrapTransport: func(rt http.RoundTripper) http.RoundTripper {
 			return &scopedTransport{
 				scheme: server.Scheme,
-				host:   server.Host,
+				host:   normalizedHost(server),
 				authed: auth.NewTransport(ts, rt),
 				plain:  rt,
 			}
@@ -227,6 +227,18 @@ func RESTConfigForTokenSource(c Config, ts oauth2.TokenSource) (*rest.Config, er
 	return rc, nil
 }
 
+func normalizedHost(u *url.URL) string {
+	host := strings.ToLower(u.Host)
+	switch strings.ToLower(u.Scheme) {
+	case "https":
+		return strings.TrimSuffix(host, ":443")
+	case "http":
+		return strings.TrimSuffix(host, ":80")
+	default:
+		return host
+	}
+}
+
 // scopedTransport adds the token only to requests for the API server.
 type scopedTransport struct {
 	scheme, host  string
@@ -234,7 +246,7 @@ type scopedTransport struct {
 }
 
 func (t *scopedTransport) RoundTrip(req *http.Request) (*http.Response, error) {
-	if strings.EqualFold(req.URL.Scheme, t.scheme) && strings.EqualFold(req.URL.Host, t.host) {
+	if strings.EqualFold(req.URL.Scheme, t.scheme) && normalizedHost(req.URL) == t.host {
 		return t.authed.RoundTrip(req)
 	}
 	return t.plain.RoundTrip(req)
